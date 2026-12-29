@@ -200,40 +200,6 @@
 
     list.innerHTML = cfg.events
       .map((ev, eIdx) => {
-        if (ev.layout === 'stagger' || ev.layout === 'skew') {
-          const doubled = [...ev.photos, ...ev.photos];
-          const trackCls = ev.layout === 'skew' ? 'gal-track skew-track reverse' : 'gal-track';
-          const ribbonTiles = doubled
-            .map((ph, idx) => {
-              const origIdx = idx % ev.photos.length;
-              return `
-                <div class="tile in" role="button" tabindex="0"
-                     data-ev-index="${eIdx}" data-photo-index="${origIdx}">
-                  <img src="${ph.src}" alt="${ph.caption}" />
-                  <span class="hint">XEM ẢNH</span>
-                </div>`;
-            })
-            .join('');
-
-          return `
-            <article class="event has-bg reveal reveal-up" id="${ev.id}">
-              <div class="event-bg" aria-hidden="true">
-                <img src="${ev.bg}" alt="" />
-              </div>
-              <div class="meta">
-                <span class="ev-tag">${ev.tag}</span>
-                <h3>${ev.title}</h3>
-                <p class="desc">${ev.desc}</p>
-              </div>
-              <div class="gal-track-viewport">
-                <div class="${trackCls}">
-                  ${ribbonTiles}
-                </div>
-              </div>
-              ${eIdx < cfg.events.length - 1 ? '<div class="ev-end" aria-hidden="true"><span>✦</span></div>' : ''}
-            </article>`;
-        }
-
         const galClass = `gal g-${ev.layout}`;
         const tilesHtml = ev.photos
           .map((ph, pIdx) => {
@@ -271,35 +237,22 @@
 
   function hydrateTestimonials() {
     const grid = $('#testimonialsGrid');
-    const items = [...cfg.testimonials, ...cfg.testimonials];
-    grid.className = 'quotes-viewport reveal reveal-up';
-    grid.innerHTML = `
-      <div class="quotes-track">
-        ${items
-          .map(
-            (t) => `
-          <article class="quote-card">
-            <div>
-              <div class="quote-mark" aria-hidden="true">“</div>
-              <blockquote>${t.quote}</blockquote>
-            </div>
-            <div class="quote-author">
-              <strong>${t.author}</strong>
-              <span>${t.role}</span>
-            </div>
-          </article>`
-          )
-          .join('')}
-      </div>`;
-
-    // Interactive luminous spotlight glow following pointer on hover
-    $$('.quote-card', grid).forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
-        card.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
-      });
-    });
+    grid.className = 'quotes-grid';
+    grid.innerHTML = cfg.testimonials
+      .map(
+        (t) => `
+      <article class="quote-card reveal reveal-up">
+        <div>
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote>${t.quote}</blockquote>
+        </div>
+        <div class="quote-author">
+          <strong>${t.author}</strong>
+          <span>${t.role}</span>
+        </div>
+      </article>`
+      )
+      .join('');
   }
 
   function hydrateContact() {
@@ -419,57 +372,46 @@
      3. Bidirectional Elastic Spring Observer, Kinetic Parallax & Section Stepper
      ------------------------------------------------------------------------ */
   function setupObservers() {
-    // Profile staged sequence: Portrait (0ms) -> Title (200ms) -> Bio lines (360ms, 540ms, 720ms) -> Milestones (520ms, 680ms, 840ms)
-    const profileTitle = $('#profile .title-block');
-    if (profileTitle) profileTitle.style.setProperty('--d', '200ms');
-    $$('#profileBio p').forEach((p, i) => {
-      p.style.setProperty('--d', `${360 + i * 190}ms`);
-    });
-    $$('#milestonesGrid .ms').forEach((el, i) => {
-      el.style.setProperty('--d', `${160 + i * 170}ms`);
-    });
-
+    // Modern synchronized reveals (tight cohesive timing: everything blooms together cleanly, zero laggy waiting)
+    $$('#profileBio p').forEach((p, i) => p.style.setProperty('--d', `${i * 55}ms`));
+    $$('#milestonesGrid .ms').forEach((el, i) => el.style.setProperty('--d', `${i * 50}ms`));
     $$('.mc-pillars .srv-card, .services-grid .srv-card').forEach((el, i) => {
       el.classList.add('reveal-pop');
-      el.style.setProperty('--d', `${(i % 3) * 140}ms`);
+      el.style.setProperty('--d', `${(i % 3) * 55}ms`);
     });
     $$('.quotes-grid .quote-card').forEach((el, i) => {
       el.classList.add('reveal-pop');
-      el.style.setProperty('--d', `${i * 140}ms`);
+      el.style.setProperty('--d', `${i * 55}ms`);
     });
-    $$('.tv-mosaic .tv-tile').forEach((el, i) => {
-      el.style.setProperty('--d', `${i * 120}ms`);
-    });
+    $$('.tv-mosaic .tv-tile').forEach((el, i) => el.style.setProperty('--d', `${i * 45}ms`));
     $$('.g-reels').forEach((row) => {
-      $$('.reel-card', row).forEach((el, i) => {
-        el.style.setProperty('--d', `${(i % 4) * 115}ms`);
-      });
+      $$('.reel-card', row).forEach((el, i) => el.style.setProperty('--d', `${(i % 4) * 45}ms`));
     });
     $$('.gal').forEach((gal) => {
-      $$('.tile', gal).forEach((el, i) => {
-        el.style.setProperty('--d', `${i * 130}ms`);
+      $$('.tile', gal).forEach((el, i) => el.style.setProperty('--d', `${i * 50}ms`));
+    });
+    $$('#contactLines .c-line').forEach((el, i) => el.style.setProperty('--d', `${i * 45}ms`));
+
+    // Modern cursor-tracking glass spotlight glow across service cards & testimonials
+    $$('.srv-card, .quote-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
       });
     });
-    $$('#contactLines .c-line').forEach((el, i) => {
-      el.style.setProperty('--d', `${i * 110}ms`);
-    });
 
-    // Trigger when element enters comfortable eye-level zone (-14% from bottom) & replay cleanly when scrolled completely out
+    // Clean modern viewport reveal (triggers smoothly without jitter)
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('in');
-          } else {
-            const r = entry.boundingClientRect;
-            const farOff = r.bottom < -80 || r.top > window.innerHeight + 60;
-            if (farOff && !entry.target.classList.contains('is-playing')) {
-              entry.target.classList.remove('in');
-            }
+            io.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -14% 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
     );
 
     $$('.reveal, .bio p, .ring, .tile, .tv-tile, .reel-card, .g-single, .c-line, .ms').forEach((el) => io.observe(el));
