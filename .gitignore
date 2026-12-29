@@ -1,0 +1,12 @@
+# Ignore raw unedited downloads & old demo images (keep only production assets/kieuanh-edited/)
+assets/kieuanh/
+assets/hero-stage.jpg
+assets/mc-class.jpg
+assets/mc-corporate.jpg
+assets/mc-gala.jpg
+assets/piano-concert.jpg
+assets/piano-recital.jpg
+assets/piano-teaching.jpg
+assets/profile-portrait.jpg
+.DS_Store
+Thumbs.db
