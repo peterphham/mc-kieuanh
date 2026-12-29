@@ -17,16 +17,22 @@
     $('#profileImg').src = cfg.profileImage;
     $('#profileHeading').textContent = cfg.fullTitle;
 
-    // Animated character-by-character display title + twinkle sparks
+    // Animated character-by-character display title grouped by word (never breaks mid-word!)
     const titleEl = $('#heroTitle');
     titleEl.setAttribute('aria-label', cfg.brandName);
     titleEl.innerHTML = '';
-    Array.from(cfg.brandName).forEach((ch, idx) => {
-      const span = document.createElement('span');
-      span.className = ch === ' ' ? 'ch space' : 'ch';
-      span.style.setProperty('--i', idx);
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      titleEl.appendChild(span);
+    let charIndex = 0;
+    cfg.brandName.split(' ').forEach((word) => {
+      const wordEl = document.createElement('span');
+      wordEl.className = 'word';
+      Array.from(word).forEach((ch) => {
+        const span = document.createElement('span');
+        span.className = 'ch';
+        span.style.setProperty('--i', charIndex++);
+        span.textContent = ch;
+        wordEl.appendChild(span);
+      });
+      titleEl.appendChild(wordEl);
     });
     ['s1', 's2'].forEach((cls) => {
       const sp = document.createElement('span');
