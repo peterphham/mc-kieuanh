@@ -9,7 +9,7 @@ window.SITE_CONFIG = {
   heroRole: 'BTV · MC Truyền Hình · Sự Kiện · Tiệc Cưới · GV Piano',
   heroTagline: '“Truyền cảm hứng qua từng lời nói”',
   heroImage: './assets/kieuanh-edited/hero-kieuanh.jpg',
-  profileImage: './assets/kieuanh-edited/profile-kieuanh.jpg',
+  profileImage: './assets/kieuanh-edited/profile-kieuanh.jpg?v=9',
 
   bioParagraphs: [
     'BTV / MC Báo & Đài PT-TH Thanh Hóa (TTV), đồng hành cùng VTV1 & VTV3.',
@@ -33,7 +33,7 @@ window.SITE_CONFIG = {
     { src: './assets/kieuanh-edited/ttv-dulich.jpg', tag: 'TTV · BẢN TIN DU LỊCH', caption: 'MC Kiều Anh dẫn Bản Tin Du Lịch — Đài PT-TH Thanh Hóa (TTV)' },
     { src: './assets/kieuanh-edited/ttv-70nam.jpg', tag: 'TTV · 70 NĂM', caption: 'Lễ kỷ niệm 70 năm Phát thanh – Truyền hình Thanh Hóa' },
     { src: './assets/kieuanh-edited/stage-white-mic.jpg', tag: 'SÂN KHẤU TRUYỀN HÌNH', caption: 'Kiều Anh Sarah dẫn dắt chương trình sân khấu & truyền hình' },
-    { src: './assets/kieuanh-edited/profile-kieuanh.jpg', tag: 'BTV / MC KIỀU ANH', caption: 'Gương mặt dẫn chương trình chuyên nghiệp — TTV & VTV' }
+    { src: './assets/kieuanh-edited/studio-blazer-full.jpg', tag: 'BTV / MC KIỀU ANH', caption: 'Gương mặt dẫn chương trình chuyên nghiệp — Kiều Anh Sarah' }
   ],
 
   mcPillars: [
@@ -238,7 +238,7 @@ window.SITE_CONFIG = {
         { src: './assets/kieuanh-edited/ttv-dulich.jpg', caption: 'Bản Tin Du Lịch — Đài PT-TH Thanh Hóa (TTV)' },
         { src: './assets/kieuanh-edited/ttv-70nam.jpg', caption: 'Lễ kỷ niệm 70 năm PT-TH Thanh Hóa' },
         { src: './assets/kieuanh-edited/stage-white-mic.jpg', caption: 'Dẫn chương trình sân khấu chuyên nghiệp' },
-        { src: './assets/kieuanh-edited/profile-kieuanh.jpg', caption: 'BTV / MC Kiều Anh Sarah' }
+        { src: './assets/kieuanh-edited/studio-blazer-full.jpg', caption: 'Chân dung studio BTV / MC Kiều Anh Sarah' }
       ]
     },
     {
