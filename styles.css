@@ -24,9 +24,9 @@
   --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
   --font-thin: 'Raleway', sans-serif;
   --font-soft: 'Nunito', sans-serif;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --spring: cubic-bezier(0.22, 1.52, 0.36, 1);
-  --spring-pop: cubic-bezier(0.34, 1.68, 0.56, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring-pop: cubic-bezier(0.16, 1, 0.3, 1);
   --roadmap-w: 238px;
 }
 
@@ -2797,42 +2797,47 @@ h2 {
 }
 
 /* ==========================================================================
-   Scroll-Triggered Elastic Spring Reveal System ("Nảy nảy" Desktop & Mobile)
+   Modern Luxury Editorial Motion System (Blur-to-Sharp Cohesive Reveal + Glass Spotlight)
    ========================================================================== */
 .reveal {
   opacity: 0;
-  will-change: transform, opacity;
+  filter: blur(6px);
+  will-change: transform, opacity, filter;
   transition:
-    opacity 0.62s var(--ease) var(--d, 0ms),
-    transform 1.02s var(--spring-pop) var(--d, 0ms);
+    opacity 0.68s var(--ease) var(--d, 0ms),
+    transform 0.78s var(--ease) var(--d, 0ms),
+    filter 0.68s var(--ease) var(--d, 0ms);
 }
 
-.reveal-up { transform: translate3d(0, 84px, 0) scale(0.88); }
-.reveal-left { transform: translate3d(-150px, 28px, 0) rotate(-4.5deg) scale(0.84); }
-.reveal-right { transform: translate3d(110px, 18px, 0) rotate(2deg) scale(0.9); }
-.reveal-pop { transform: translate3d(0, 76px, 0) scale(0.8); }
+.reveal-up { transform: translate3d(0, 26px, 0) scale(0.98); }
+.reveal-left { transform: translate3d(-32px, 0, 0) scale(0.98); }
+.reveal-right { transform: translate3d(32px, 0, 0) scale(0.98); }
+.reveal-pop { transform: translate3d(0, 22px, 0) scale(0.97); }
 
-/* Individual bio paragraphs fade & glide in sequentially */
+/* Cohesive bio paragraphs (gentle synchronized reveal) */
 .bio p {
   opacity: 0;
-  will-change: transform, opacity;
-  transform: translate3d(42px, 26px, 0);
+  filter: blur(4px);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 0.72s var(--ease) var(--d, 0ms),
-    transform 0.92s var(--spring) var(--d, 0ms);
+    opacity 0.65s var(--ease) var(--d, 0ms),
+    transform 0.72s var(--ease) var(--d, 0ms),
+    filter 0.65s var(--ease) var(--d, 0ms);
 }
 
 .bio p.in {
   opacity: 1;
+  filter: blur(0);
   transform: translate3d(0, 0, 0);
 }
 
 .reveal.in {
   opacity: 1;
-  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Dramatic staggered bounce-in for gallery tiles, TV mosaic, reel cards, featured reels, milestones & contact lines */
+/* Synchronized modern luxury entrance for cards, tiles, reels & contact rows */
 .tile,
 .tv-tile,
 .reel-card,
@@ -2840,60 +2845,50 @@ h2 {
 .c-line,
 .ms {
   opacity: 0;
-  will-change: transform, opacity;
-  transform: translate3d(0, 76px, 0) scale(0.78);
+  filter: blur(5px);
+  will-change: transform, opacity, filter;
+  transform: translate3d(0, 22px, 0) scale(0.97);
   transition:
-    opacity 0.56s var(--ease) var(--d, 0ms),
-    transform 0.96s var(--spring-pop) var(--d, 0ms),
+    opacity 0.62s var(--ease) var(--d, 0ms),
+    transform 0.74s var(--ease) var(--d, 0ms),
+    filter 0.62s var(--ease) var(--d, 0ms),
     border-color 0.35s ease,
-    box-shadow 0.45s ease,
-    filter 0.4s ease;
+    box-shadow 0.45s ease;
 }
 
 .c-line {
-  transform: translate3d(-64px, 24px, 0) scale(0.9);
+  transform: translate3d(-18px, 0, 0);
 }
 
 .g-single {
-  transform: translate3d(0, 84px, 0) scale(0.84);
+  transform: translate3d(0, 24px, 0) scale(0.98);
 }
 
-/* Directional choreography for 3-column card rows (Row 2, Row 3, Quotes) & TV mosaic */
+/* Clean subtle directional offset (zero chaotic jumping) */
 .mc-pillars .srv-card:not(.in):nth-child(1),
 .services-grid .srv-card:not(.in):nth-child(1),
 .quotes-grid .quote-card:not(.in):nth-child(1),
 .tv-mosaic .tv-tile:not(.in):nth-child(odd) {
-  transform: translate3d(-110px, 44px, 0) scale(0.84) rotate(-3deg);
+  transform: translate3d(-18px, 18px, 0) scale(0.97);
 }
 .mc-pillars .srv-card:not(.in):nth-child(2),
 .services-grid .srv-card:not(.in):nth-child(2),
 .quotes-grid .quote-card:not(.in):nth-child(2) {
-  transform: translate3d(0, 92px, 0) scale(0.8);
+  transform: translate3d(0, 22px, 0) scale(0.97);
 }
 .mc-pillars .srv-card:not(.in):nth-child(3),
 .services-grid .srv-card:not(.in):nth-child(3),
 .quotes-grid .quote-card:not(.in):nth-child(3),
 .tv-mosaic .tv-tile:not(.in):nth-child(even) {
-  transform: translate3d(110px, 44px, 0) scale(0.84) rotate(3deg);
+  transform: translate3d(18px, 18px, 0) scale(0.97);
 }
 
-/* Directional choreography for Bento & Stagger & Skew photos ("chạy chạy vào") */
-.g-bento .tile:not(.in):nth-child(odd),
-.g-stagger .tile:not(.in):nth-child(odd) {
-  transform: translate3d(-104px, 48px, 0) scale(0.82) rotate(-2.5deg);
-}
-.g-bento .tile:not(.in):nth-child(even),
-.g-stagger .tile:not(.in):nth-child(even) {
-  transform: translate3d(104px, 56px, 0) scale(0.82) rotate(2.5deg);
-}
-.g-collage .tile:not(.in) {
-  transform: translate3d(0, 90px, 0) scale(0.74) rotate(calc(var(--r, 0deg) * 4));
-}
-.g-skew .tile:not(.in) {
-  transform: translate3d(120px, 36px, 0) scale(0.84);
-}
+.g-bento .tile:not(.in),
+.g-stagger .tile:not(.in),
+.g-collage .tile:not(.in),
+.g-skew .tile:not(.in),
 .reel-card:not(.in) {
-  transform: translate3d(0, 78px, 0) scale(0.82) rotate(2.2deg);
+  transform: translate3d(0, 24px, 0) scale(0.96);
 }
 
 .tile.in,
@@ -2903,190 +2898,76 @@ h2 {
 .c-line.in,
 .ms.in {
   opacity: 1;
+  filter: blur(0);
   transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
 }
 
-/* Living floating "lung linh / cựa cựa" motion on Scrapbook Collage */
+/* Refined Collage resting pose + poised hover focus */
 .g-collage .tile.in {
   transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)) scale(1);
-  animation: collageFloat 5.6s ease-in-out var(--fd, 0s) infinite alternate;
-}
-
-.g-collage .tile.in:nth-child(2) { --fd: -1.4s; }
-.g-collage .tile.in:nth-child(3) { --fd: -2.9s; }
-.g-collage .tile.in:nth-child(4) { --fd: -4.1s; }
-
-@keyframes collageFloat {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)) scale(1);
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 18px rgba(var(--goldrgb), 0.08);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0) rotate(calc(var(--r, 0deg) + 1.4deg)) scale(1.015);
-    box-shadow: 0 28px 56px rgba(0, 0, 0, 0.6), 0 0 28px rgba(var(--goldrgb), 0.24);
-  }
-  100% {
-    transform: translate3d(4px, 6px, 0) rotate(calc(var(--r, 0deg) - 1.2deg)) scale(0.995);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 14px rgba(var(--goldrgb), 0.12);
-  }
 }
 
 .g-collage .tile.in:hover {
-  animation-play-state: paused;
   z-index: 12;
-  transform: translate3d(0, -6px, 0) rotate(0deg) scale(1.07);
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.7), 0 0 38px rgba(var(--goldrgb), 0.45);
+  transform: translate3d(0, -6px, 0) rotate(0deg) scale(1.05);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.7), 0 0 36px rgba(var(--goldrgb), 0.35);
 }
 
-/* Continuous Horizontal Auto-Gliding Galleries (Chiến Binh MC Nhí & PIANO CLASS) */
-.gal-track-viewport {
-  width: 100%;
+/* Modern Glass Spotlight Hover on Services, Testimonials & Cards */
+.srv-card,
+.quote-card {
+  position: relative;
   overflow: hidden;
-  padding: 20px 0 34px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
-.gal-track {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  width: max-content;
-  animation: galGlideLeft 34s linear infinite;
-}
-
-.gal-track.reverse {
-  animation: galGlideRight 36s linear infinite;
-}
-
-.gal-track-viewport:hover .gal-track {
-  animation-play-state: paused;
-}
-
-@keyframes galGlideLeft {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-
-@keyframes galGlideRight {
-  from { transform: translate3d(-50%, 0, 0); }
-  to { transform: translate3d(0, 0, 0); }
-}
-
-.gal-track .tile {
-  flex: 0 0 310px;
-  height: 360px;
-  opacity: 1 !important;
-  transform: none !important;
-  transition: transform 0.45s var(--spring), box-shadow 0.4s ease, border-color 0.35s ease, filter 0.35s ease;
-}
-
-.gal-track .tile:nth-child(even) {
-  transform: translateY(20px) !important;
-}
-
-.gal-track .tile:hover {
-  transform: translateY(-8px) scale(1.04) !important;
-  z-index: 6;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 34px rgba(var(--goldrgb), 0.38);
-}
-
-.gal-track.skew-track .tile {
-  flex: 0 0 330px;
-  height: 340px;
-  border-radius: 12px;
-  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
-  margin-left: -18px;
-}
-
-.gal-track.skew-track .tile:hover {
-  transform: scale(1.05) !important;
-  z-index: 8;
-}
-
-/* Gentle breathing shimmer on Bento tiles once revealed */
-.g-bento .tile.in {
-  animation: bentoGlow 6s ease-in-out var(--fd, 0s) infinite alternate;
-}
-.g-bento .tile.in:nth-child(2) { --fd: -1.5s; }
-.g-bento .tile.in:nth-child(3) { --fd: -3s; }
-.g-bento .tile.in:nth-child(4) { --fd: -4.5s; }
-
-@keyframes bentoGlow {
-  0% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 rgba(var(--goldrgb), 0); }
-  100% { box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), 0 0 24px rgba(var(--goldrgb), 0.22); }
-}
-
-/* Testimonials: Continuous Horizontal Auto-Gliding Ribbon + Luminous Hover Glow */
-.quotes-viewport {
-  overflow: hidden;
-  padding: 18px 0 28px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-}
-
-.quotes-track {
-  display: flex;
-  gap: 24px;
-  width: max-content;
-  animation: galGlideLeft 42s linear infinite;
-}
-
-.quotes-viewport:hover .quotes-track {
-  animation-play-state: paused;
-}
-
-.quotes-track .quote-card {
-  width: 380px;
-  flex-shrink: 0;
-  opacity: 1 !important;
-  transform: none !important;
-  overflow: hidden;
-  transition: transform 0.45s var(--spring), border-color 0.35s ease, box-shadow 0.45s ease, background 0.4s ease;
-}
-
-.quotes-track .quote-card::before {
+.srv-card::before,
+.quote-card::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 30%), rgba(var(--goldrgb), 0.26), transparent 70%);
+  background: radial-gradient(circle 260px at var(--mx, 50%) var(--my, 25%), rgba(var(--goldrgb), 0.2), transparent 72%);
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.4s ease;
   pointer-events: none;
+  z-index: 1;
 }
 
-.quotes-track .quote-card::after {
+.srv-card::after,
+.quote-card::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 25%, rgba(255, 244, 210, 0.2) 50%, transparent 75%);
+  background: linear-gradient(115deg, transparent 28%, rgba(255, 244, 210, 0.14) 50%, transparent 72%);
   transform: translateX(-130%);
-  transition: transform 0.8s var(--ease);
+  transition: transform 0.85s var(--ease);
   pointer-events: none;
+  z-index: 1;
 }
 
-.quotes-track .quote-card:hover {
-  transform: translateY(-10px) scale(1.03) !important;
-  border-color: var(--gold-pale);
-  background: linear-gradient(155deg, rgba(var(--goldrgb), 0.18), rgba(32, 26, 30, 0.92));
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55), 0 0 38px rgba(var(--goldrgb), 0.35);
-}
-
-.quotes-track .quote-card:hover::before {
+.srv-card:hover::before,
+.quote-card:hover::before {
   opacity: 1;
 }
 
-.quotes-track .quote-card:hover::after {
+.srv-card:hover::after,
+.quote-card:hover::after {
   transform: translateX(130%);
 }
 
-.quotes-track .quote-card:hover blockquote {
+.quote-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-bright);
+  background: linear-gradient(155deg, rgba(var(--goldrgb), 0.15), rgba(28, 24, 28, 0.9));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 32px rgba(var(--goldrgb), 0.28);
+}
+
+.quote-card:hover blockquote {
   color: #fffaf0;
 }
 
-.quotes-track .quote-card:hover .quote-mark {
+.quote-card:hover .quote-mark {
   color: var(--gold-pale);
-  text-shadow: 0 0 18px rgba(var(--goldrgb), 0.9);
+  text-shadow: 0 0 16px rgba(var(--goldrgb), 0.8);
 }
 
 /* Preserve stagger vertical offset & hover interactions */
