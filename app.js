@@ -450,17 +450,23 @@
       });
     });
 
-    // Clean modern viewport reveal (triggers smoothly without jitter)
+    // Responsive bidirectional spring reveal (triggers smoothly on scroll down & replays cleanly when revisited)
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('in');
-            io.unobserve(entry.target);
+          } else {
+            const r = entry.boundingClientRect;
+            if (r.bottom < -120 || r.top > window.innerHeight + 120) {
+              if (!entry.target.classList.contains('is-playing')) {
+                entry.target.classList.remove('in');
+              }
+            }
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
     );
 
     $$('.reveal, .bio p, .ring, .tile, .tv-tile, .reel-card, .g-single, .c-line, .ms').forEach((el) => io.observe(el));
@@ -569,24 +575,8 @@
       }
     });
 
-    // Hero 1-scroll-flick jump directly into Profile for instant kinetic wow-factor
-    let heroWheelLock = false;
-    window.addEventListener(
-      'wheel',
-      (e) => {
-        if (isHopping || heroWheelLock || document.body.classList.contains('lb-open')) return;
-        if (window.scrollY < 40 && e.deltaY > 24 && hopTargets[1]) {
-          e.preventDefault();
-          heroWheelLock = true;
-          const destY = Math.max(0, hopTargets[1].getBoundingClientRect().top + window.scrollY - 68);
-          smoothElasticScrollTo(destY, 780);
-          setTimeout(() => {
-            heroWheelLock = false;
-          }, 850);
-        }
-      },
-      { passive: false }
-    );
+    // Remove wheel hijacking so finger & mouse wheel glide silky-smooth with natural inertia!
+    // Keyboard ArrowDown/Up and bottom-left stepper pill still hop smoothly section-by-section.
   }
 
   /* ------------------------------------------------------------------------
