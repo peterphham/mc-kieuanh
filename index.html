@@ -3,28 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BTV / MC Kiều Anh — Truyền Hình TTV &amp; VTV · Bilingual MC · Giảng Viên MC &amp; Piano</title>
-  <meta name="description" content="Trang thông tin chính thức của BTV / MC Kiều Anh (Kiều Anh Sarah) — BTV/MC Báo &amp; Đài PT-TH Thanh Hóa (TTV), MC VTV1 &amp; VTV3, MC Song ngữ Sự kiện – Tiệc cưới, Giảng viên Đào tạo MC &amp; Piano." />
+  <title>Kiều Anh Sarah — BTV / MC Truyền Hình TTV &amp; VTV · Bilingual MC · GV Piano</title>
+  <meta name="description" content="Kiều Anh Sarah — BTV/MC Đài PT-TH Thanh Hóa (TTV), MC VTV1 &amp; VTV3, MC Song ngữ Sự kiện – Tiệc cưới, Giảng viên Đào tạo MC &amp; Piano." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Nunito:wght@400;600;700&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
   <!-- Scroll progress hairline -->
   <div class="progress" aria-hidden="true"></div>
 
-  <!-- Fixed Top Navigation Bar -->
+  <!-- Fixed Top Navigation Bar with Custom Bespoke Brand Logo -->
   <header class="nav" id="topNav">
-    <a href="#top" class="brand" id="navBrand">MC Kiều Anh</a>
+    <a href="#top" class="brand" id="navBrand" aria-label="MC Kiều Anh Sarah">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="kaLogoGold" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff4d2" />
+              <stop offset="50%" stop-color="#c8a96a" />
+              <stop offset="100%" stop-color="#9e7830" />
+            </linearGradient>
+          </defs>
+          <!-- Outer luxury crest ring -->
+          <circle cx="22" cy="22" r="20" stroke="url(#kaLogoGold)" stroke-width="1.35" opacity="0.9" />
+          <circle cx="22" cy="22" r="16.8" stroke="url(#kaLogoGold)" stroke-width="0.6" stroke-dasharray="2 2.5" opacity="0.6" />
+          <!-- Stage Microphone capsule + stand fused with piano key accent -->
+          <rect x="18.2" y="9.5" width="7.6" height="12.2" rx="3.8" stroke="url(#kaLogoGold)" stroke-width="1.45" />
+          <line x1="19.8" y1="13.5" x2="24.2" y2="13.5" stroke="url(#kaLogoGold)" stroke-width="0.9" />
+          <line x1="19.8" y1="16.2" x2="24.2" y2="16.2" stroke="url(#kaLogoGold)" stroke-width="0.9" />
+          <path d="M14.5 18.8C14.5 23 17.8 26.2 22 26.2C26.2 26.2 29.5 23 29.5 18.8" stroke="url(#kaLogoGold)" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="22" y1="26.2" x2="22" y2="30.5" stroke="url(#kaLogoGold)" stroke-width="1.35" stroke-linecap="round" />
+          <!-- Subtle Piano Key Base -->
+          <rect x="14.5" y="30.5" width="15" height="3.8" rx="1.2" stroke="url(#kaLogoGold)" stroke-width="1.15" />
+          <rect x="17.8" y="30.5" width="1.8" height="2.3" fill="url(#kaLogoGold)" />
+          <rect x="21.1" y="30.5" width="1.8" height="2.3" fill="url(#kaLogoGold)" />
+          <rect x="24.4" y="30.5" width="1.8" height="2.3" fill="url(#kaLogoGold)" />
+          <!-- Top Sparkle Star -->
+          <path d="M32.5 9.5L33.4 11.6L35.5 12.5L33.4 13.4L32.5 15.5L31.6 13.4L29.5 12.5L31.6 11.6L32.5 9.5Z" fill="#fff4d2" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>KIỀU ANH</strong>
+        <small>MC · TTV · PIANO</small>
+      </span>
+    </a>
+
     <nav class="links" aria-label="Điều hướng chính">
-      <a href="#profile">Giới thiệu</a>
-      <a href="#linh-vuc-mc">Chuyên mục MC</a>
+      <a href="#profile">Profile</a>
+      <a href="#linh-vuc-mc">MC</a>
       <a href="#dao-tao">MC &amp; Piano</a>
       <a href="#showreel">Showreel</a>
       <a href="#su-kien">Dấu ấn</a>
       <a href="#lien-he" class="nav-cta">Booking · 0968 244 971</a>
     </nav>
+
     <button class="burger" id="burgerBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span>
       <span></span>
@@ -36,16 +70,16 @@
   <div class="mmenu" id="mobileMenu" aria-hidden="true">
     <button class="mmenu-close" id="mobileClose" type="button" aria-label="Đóng menu">&times;</button>
     <div class="mmenu-inner">
-      <span class="mmenu-eyebrow">BTV / MC KIỀU ANH · TTV &amp; VTV · PIANO</span>
+      <span class="mmenu-eyebrow">KIỀU ANH SARAH · TTV &amp; VTV · PIANO</span>
       <nav class="mmenu-links" aria-label="Menu di động">
         <a href="#top">Trang chủ</a>
         <a href="#profile">Giới thiệu</a>
-        <a href="#linh-vuc-mc">Chuyên mục MC (TTV · VTV · Sự kiện)</a>
+        <a href="#linh-vuc-mc">MC Truyền hình TTV &amp; VTV</a>
+        <a href="#mc-su-kien">MC Sự kiện &amp; Tiệc cưới</a>
         <a href="#dao-tao">Đào tạo MC &amp; Piano</a>
         <a href="#showreel">Showreel &amp; Video</a>
         <a href="#su-kien">Dấu ấn Hình ảnh</a>
-        <a href="#cam-nhan">Cảm nhận</a>
-        <a href="#lien-he">Liên hệ &amp; Booking</a>
+        <a href="#lien-he">Booking · 0968 244 971</a>
       </nav>
       <div class="mmenu-foot" id="mobileContactSummary"></div>
     </div>
@@ -61,7 +95,10 @@
         <a href="#profile"><span class="rm-dot"></span><span class="rm-label">PROFILE</span></a>
       </li>
       <li class="rm-item" data-target="linh-vuc-mc">
-        <a href="#linh-vuc-mc"><span class="rm-dot"></span><span class="rm-label">CHUYÊN MỤC MC</span></a>
+        <a href="#linh-vuc-mc"><span class="rm-dot"></span><span class="rm-label">TRUYỀN HÌNH TTV</span></a>
+      </li>
+      <li class="rm-item" data-target="mc-su-kien">
+        <a href="#mc-su-kien"><span class="rm-dot"></span><span class="rm-label">MC SỰ KIỆN</span></a>
       </li>
       <li class="rm-item" data-target="dao-tao">
         <a href="#dao-tao"><span class="rm-dot"></span><span class="rm-label">MC &amp; PIANO</span></a>
@@ -70,7 +107,7 @@
         <a href="#showreel"><span class="rm-dot"></span><span class="rm-label">SHOWREEL</span></a>
       </li>
       <li class="rm-item rm-has-sub" data-target="su-kien">
-        <a href="#su-kien"><span class="rm-dot"></span><span class="rm-label">DẤU ẤN SỰ KIỆN</span></a>
+        <a href="#su-kien"><span class="rm-dot"></span><span class="rm-label">DẤU ẤN</span></a>
         <div class="rm-sub-wrap">
           <ul class="rm-sub" id="roadmapEvents"></ul>
         </div>
@@ -85,62 +122,58 @@
   </aside>
 
   <main>
-    <!-- HERO SECTION -->
-    <section class="hero" id="top">
+    <!-- COMPARTMENT 1: HERO SECTION (Minimal Text, Face Clear on Mobile, Clickable Star Links) -->
+    <section class="hero snap-sec" id="top">
       <div class="hero-photo" aria-hidden="true">
-        <img id="heroImg" src="./assets/kieuanh-edited/hero-kieuanh.jpg" alt="BTV / MC Kiều Anh trên sân khấu với micro" />
+        <img id="heroImg" src="./assets/kieuanh-edited/hero-kieuanh.jpg" alt="Kiều Anh Sarah — BTV MC trên sân khấu" />
       </div>
 
       <div class="hero-content">
         <div class="role">
-          <span class="hl" id="heroRole">BTV / MC Truyền Hình TTV &amp; VTV · Bilingual MC · GV Piano</span>
+          <span class="hl" id="heroRole">BTV · MC Truyền Hình · Sự Kiện · Tiệc Cưới · GV Piano</span>
         </div>
 
-        <h1 class="hero-title" id="heroTitle" aria-label="Kiều Anh">
+        <h1 class="hero-title" id="heroTitle" aria-label="Kiều Anh Sarah">
           <!-- Letters animated via JS -->
         </h1>
 
         <p class="tagline" id="heroTagline">“Truyền cảm hứng qua từng lời nói”</p>
 
-        <p class="hero-sub" id="heroSub">
-          Dẫn chương trình · Đào tạo kỹ năng · Lan tỏa giá trị — BTV/MC Báo &amp; Đài PT-TH Thanh Hóa (TTV), MC VTV1 &amp; VTV3, Bilingual MC Sự kiện – Tiệc cưới và Giảng viên Piano – MC Nhí.
-        </p>
-
-        <div class="hero-pills" aria-label="Vai trò nổi bật">
-          <span>★ BTV/MC Đài PT-TH Thanh Hóa (TTV)</span>
-          <span>★ MC VTV1 &amp; VTV3</span>
-          <span>★ Bilingual MC</span>
-          <span>★ GV Piano</span>
-        </div>
+        <!-- Clickable Star Shortcut Pills linking directly to each section below -->
+        <nav class="hero-pills" aria-label="Đi nhanh tới các chuyên mục">
+          <a href="#linh-vuc-mc" class="star-link">★ BTV/MC TTV Thanh Hóa</a>
+          <a href="#linh-vuc-mc" class="star-link">★ MC VTV1 &amp; VTV3</a>
+          <a href="#mc-su-kien" class="star-link">★ MC Sự kiện &amp; Tiệc cưới</a>
+          <a href="#dao-tao" class="star-link">★ GV Piano &amp; MC Nhí</a>
+        </nav>
 
         <div class="hero-actions">
           <a href="#lien-he" class="btn btn-gold" data-preselect="Book MC Sự Kiện / Song Ngữ">Đặt lịch Booking MC</a>
-          <a href="#linh-vuc-mc" class="btn btn-outline">Khám phá hồ sơ năng lực</a>
+          <a href="#profile" class="btn btn-outline">Hồ sơ năng lực</a>
         </div>
       </div>
 
       <a href="#profile" class="scroll-hint" aria-label="Cuộn xuống phần giới thiệu">
-        <span>CUỘN XUỐNG</span>
+        <span>VUỐT XUỐNG</span>
         <i class="scroll-line" aria-hidden="true"></i>
       </a>
     </section>
 
     <!-- PARTNER & BROADCAST MARQUEE -->
     <section class="marquee" aria-label="Đài truyền hình và đơn vị đồng hành">
-      <div class="marquee-label">ĐÀI TRUYỀN HÌNH, SÂN KHẤU &amp; ĐƠN VỊ ĐỒNG HÀNH</div>
       <div class="marquee-viewport">
         <div class="marquee-track" id="marqueeTrack"></div>
       </div>
     </section>
 
-    <!-- SECTION 1: PROFILE -->
-    <section class="section profile" id="profile" data-glow="gold">
+    <!-- COMPARTMENT 2: PROFILE (Compact, Crisp, Minimal Text) -->
+    <section class="section profile snap-sec" id="profile" data-glow="gold">
       <div class="container">
         <div class="profile-grid">
           <figure class="portrait reveal reveal-left">
-            <img id="profileImg" src="./assets/kieuanh-edited/profile-kieuanh.jpg" alt="Chân dung BTV / MC Kiều Anh cầm micro trên sân khấu nhung đỏ" />
+            <img id="profileImg" src="./assets/kieuanh-edited/profile-kieuanh.jpg" alt="Chân dung Kiều Anh Sarah cầm micro" />
             <figcaption class="portrait-badge">
-              <span>BTV / MC TTV &amp; VTV</span>
+              <span>TTV &amp; VTV</span>
               <i>✦</i>
               <span>BILINGUAL MC · PIANO</span>
             </figcaption>
@@ -149,13 +182,12 @@
           <div class="profile-body">
             <div class="title-block reveal reveal-right">
               <span class="eyebrow">GIỚI THIỆU</span>
-              <h2 id="profileHeading">BTV / MC KIỀU ANH</h2>
+              <h2 id="profileHeading">KIỀU ANH SARAH</h2>
             </div>
 
             <div class="bio" id="profileBio"></div>
 
             <div class="milestones" id="milestonesGrid">
-              <!-- Featured Glass Card with SVG Progress Ring & Running Border Light -->
               <div class="ms feat">
                 <span class="runner" aria-hidden="true"></span>
                 <div class="ring" data-pct="94" aria-label="BTV MC Truyền hình TTV và VTV">
@@ -176,23 +208,23 @@
                   </div>
                 </div>
                 <div class="ms-info">
-                  <small>TRUYỀN HÌNH CHÍNH THỐNG</small>
-                  <strong class="feat-title">BTV / MC Đài PT-TH Thanh Hóa (TTV) &amp; VTV</strong>
-                  <p>Dẫn dắt <em>Thời sự Quốc Tế</em>, <em>Thanh Hóa Ngày Mới</em>, <em>Bản Tin Du Lịch</em> (TTV) cùng <em>Nét đẹp dân gian</em> (VTV1) &amp; <em>Nét ẩm thực Việt</em> (VTV3).</p>
+                  <small>TRUYỀN HÌNH</small>
+                  <strong class="feat-title">BTV / MC TTV &amp; VTV1 · VTV3</strong>
+                  <p>Thời sự Quốc Tế, Thanh Hóa Ngày Mới, Bản Tin Du Lịch (TTV) · Nét đẹp dân gian (VTV1) · Nét ẩm thực Việt (VTV3).</p>
                 </div>
               </div>
 
               <div class="ms-row">
                 <div class="ms">
-                  <small>HỌC VẤN CHÍNH QUY · 2022</small>
-                  <strong>ĐH Sư Phạm Nghệ Thuật TW</strong>
-                  <p>Tốt nghiệp chuyên ngành <strong>Khoa Piano &amp; Khoa Sư phạm Âm nhạc</strong> — nền tảng vững chắc cho đào tạo Piano &amp; nghệ thuật biểu diễn.</p>
+                  <small>ĐH SƯ PHẠM NGHỆ THUẬT TW</small>
+                  <strong>Khoa Piano &amp; SP Âm Nhạc</strong>
+                  <p>Tốt nghiệp chính quy 2022 · Giảng viên PIANO CLASS.</p>
                 </div>
 
                 <div class="ms">
-                  <small>FOUNDER &amp; GIẢNG VIÊN · TỪ 2021</small>
-                  <strong>MC Song Ngữ &amp; PIANO CLASS</strong>
-                  <p>Sáng lập trung tâm Đào tạo Giọng nói – Thuyết trình, MC Song ngữ Hoằng Hóa, <em>Chiến binh MC Nhí</em>, <em>PIANO CLASS</em> &amp; <em>Ali School</em>.</p>
+                  <small>FOUNDER · TỪ 2021</small>
+                  <strong>MC Song Ngữ &amp; MC Nhí</strong>
+                  <p>Đào tạo Giọng nói, Thuyết trình, MC Nhí &amp; Ali School.</p>
                 </div>
               </div>
             </div>
@@ -201,101 +233,101 @@
       </div>
     </section>
 
-    <!-- SECTION 2: SPECIALIZED MC HUB (Highlighting TTV, VTV, Bilingual Events & Wedding) -->
-    <section class="section mc-hub" id="linh-vuc-mc" data-glow="wine">
+    <!-- COMPARTMENT 3: TV BROADCAST SPOTLIGHT (TTV Thanh Hóa & VTV) -->
+    <section class="section mc-hub snap-sec" id="linh-vuc-mc" data-glow="wine">
       <div class="container">
         <div class="sec-head center reveal reveal-up">
-          <span class="eyebrow">CHUYÊN MỤC MC · DẪN CHƯƠNG TRÌNH</span>
-          <h2>Bản Lĩnh Truyền Hình &amp; Sân Khấu Song Ngữ</h2>
-          <p class="lead">Tự tin · Kết nối · Truyền cảm hứng — phân chia rõ nét từ bản tin truyền hình chính thống đến các sự kiện song ngữ trang trọng và tiệc cưới giàu cảm xúc.</p>
+          <span class="eyebrow">TRUYỀN HÌNH CHÍNH THỐNG</span>
+          <h2>BTV / MC Đài PT-TH Thanh Hóa &amp; VTV</h2>
         </div>
 
-        <!-- Flagship Highlight Card: MC Đài Truyền Hình Thanh Hóa (TTV) & VTV -->
         <div class="tv-spotlight ms feat reveal reveal-up">
           <span class="runner" aria-hidden="true"></span>
           <div class="tv-spotlight-grid">
             <div class="tv-mosaic" id="tvMosaic"></div>
             <div class="tv-info">
               <div class="tv-badges">
-                <span class="tv-chip primary">★ Nổi bật: Đài PT-TH Thanh Hóa (TTV)</span>
-                <span class="tv-chip">VTV1 · Nét đẹp dân gian</span>
-                <span class="tv-chip">VTV3 · Nét ẩm thực Việt</span>
+                <span class="tv-chip primary">★ Đài PT-TH Thanh Hóa (TTV)</span>
+                <span class="tv-chip">VTV1</span>
+                <span class="tv-chip">VTV3</span>
               </div>
-              <h3>BTV / MC Truyền Hình Thanh Hóa (TTV) &amp; VTV</h3>
-              <p class="tv-desc">
-                Biên tập viên – Người dẫn chương trình tại <strong>Báo và Phát thanh, Truyền hình Thanh Hóa (TTV)</strong>, đồng thời đảm nhiệm vai trò MC trên sóng <strong>VTV1</strong> (từ 02/2022) và <strong>VTV3</strong> (từ 05/2025).
-              </p>
+              <h3>Gương Mặt Dẫn Sóng Chuyên Nghiệp</h3>
               <ul class="tv-programs">
-                <li><strong>TTV Thời sự &amp; Bản tin:</strong> Thời sự Quốc Tế, Thanh Hóa Ngày Mới, Chào buổi sáng, Bản Tin Du Lịch, Bản Tin Sức Khỏe.</li>
-                <li><strong>TTV Trực tiếp &amp; Phóng sự hiện trường:</strong> Chương trình trực tiếp ứng phó mưa lũ, chuyên đề <em>Đất và Người Xứ Thanh</em>, <em>Thanh Hóa đi để yêu</em>, Lễ kỷ niệm 70 năm PT-TH Thanh Hóa.</li>
-                <li><strong>Đài Truyền hình Việt Nam (VTV):</strong> MC chuyên mục văn hóa – ẩm thực <em>Nét đẹp dân gian</em> (VTV1) và <em>Nét ẩm thực Việt</em> (VTV3).</li>
+                <li><strong>TTV Bản tin:</strong> Thời sự Quốc Tế, Thanh Hóa Ngày Mới, Chào buổi sáng, Bản Tin Du Lịch &amp; Sức Khỏe.</li>
+                <li><strong>TTV Hiện trường:</strong> Trực tiếp ứng phó mưa lũ, Đất &amp; Người Xứ Thanh, Lễ kỷ niệm 70 năm PT-TH Thanh Hóa.</li>
+                <li><strong>VTV1 &amp; VTV3:</strong> MC <em>Nét đẹp dân gian</em> (2022) &amp; <em>Nét ẩm thực Việt</em> (2025).</li>
               </ul>
               <div class="tv-actions">
-                <a href="#showreel" class="btn btn-gold">Xem clip dẫn sóng TTV</a>
-                <a href="#lien-he" class="btn btn-outline" data-preselect="Book MC Sự Kiện / Song Ngữ">Liên hệ hợp tác</a>
+                <a href="#showreel" class="btn btn-gold">Xem clip TTV</a>
+                <a href="#lien-he" class="btn btn-outline" data-preselect="Book MC Sự Kiện / Song Ngữ">Liên hệ</a>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- 3 MC Sub-specialties -->
+    <!-- COMPARTMENT 4: MC EVENTS, BILINGUAL WEDDING & ART -->
+    <section class="section mc-events-sec snap-sec" id="mc-su-kien" data-glow="gold">
+      <div class="container">
+        <div class="sec-head center reveal reveal-up">
+          <span class="eyebrow">BILINGUAL MC · SỰ KIỆN &amp; TIỆC CƯỚI</span>
+          <h2>Dẫn Chương Trình Song Ngữ Anh – Việt</h2>
+        </div>
+
         <div class="mc-pillars" id="mcPillars"></div>
       </div>
     </section>
 
-    <!-- SECTION 3: MC & PIANO TEACHING / MUSIC -->
-    <section class="section services" id="dao-tao" data-glow="gold">
+    <!-- COMPARTMENT 5: MC & PIANO TEACHING -->
+    <section class="section services snap-sec" id="dao-tao" data-glow="wine">
       <div class="container">
         <div class="sec-head center reveal reveal-up">
           <span class="eyebrow">GIẢNG DẠY &amp; ÂM NHẠC</span>
-          <h2>Đào Tạo MC Nhí, Giọng Nói &amp; Piano</h2>
-          <p class="lead">Với nền tảng tốt nghiệp Khoa Piano &amp; Sư phạm Âm nhạc (ĐH Sư phạm Nghệ thuật Trung ương) cùng tâm huyết gieo mầm từ năm 2021, mỗi lớp học là nơi học viên tự tin tỏa sáng.</p>
+          <h2>Đào Tạo MC Nhí &amp; PIANO CLASS</h2>
         </div>
 
         <div class="filter-bar reveal reveal-up" role="tablist" aria-label="Lọc lĩnh vực giảng dạy">
-          <button class="filter-pill active" type="button" data-filter="all" role="tab" aria-selected="true">Tất cả chương trình</button>
-          <button class="filter-pill" type="button" data-filter="mc-class" role="tab" aria-selected="false">Đào tạo MC &amp; Giọng nói</button>
+          <button class="filter-pill active" type="button" data-filter="all" role="tab" aria-selected="true">Tất cả</button>
+          <button class="filter-pill" type="button" data-filter="mc-class" role="tab" aria-selected="false">Lớp MC</button>
           <button class="filter-pill" type="button" data-filter="piano" role="tab" aria-selected="false">PIANO CLASS</button>
-          <button class="filter-pill" type="button" data-filter="music-stage" role="tab" aria-selected="false">Biểu diễn &amp; Âm nhạc</button>
+          <button class="filter-pill" type="button" data-filter="music-stage" role="tab" aria-selected="false">Violin &amp; Sân khấu</button>
         </div>
 
         <div class="services-grid" id="servicesGrid"></div>
       </div>
     </section>
 
-    <!-- SECTION 4: SHOWREEL (Real Facebook / YouTube Videos & Reels) -->
-    <section class="section showreel" id="showreel" data-glow="wine">
+    <!-- COMPARTMENT 6: SHOWREEL -->
+    <section class="section showreel snap-sec" id="showreel" data-glow="gold">
       <div class="container">
         <div class="sec-head center reveal reveal-up">
-          <span class="eyebrow">SHOWREEL &amp; THƯỚC PHIM</span>
-          <h2>Những Khoảnh Khắc Lên Sóng &amp; Sân Khấu</h2>
-          <p class="lead">Tuyển chọn các thước phim thật từ sóng truyền hình TTV, sự kiện song ngữ, tiệc cưới Hà Nội – Thanh Hóa và giờ học Piano Class sôi nổi cùng học viên.</p>
+          <span class="eyebrow">SHOWREEL</span>
+          <h2>Khoảnh Khắc Lên Sóng &amp; Sân Khấu</h2>
         </div>
 
         <div id="showreelContainer"></div>
       </div>
     </section>
 
-    <!-- SECTION 5: EVENTS & GALLERY PORTFOLIO (4 Signature Layouts) -->
-    <section class="section events-sec" id="su-kien" data-glow="gold">
+    <!-- COMPARTMENT 7: EVENTS & GALLERY PORTFOLIO -->
+    <section class="section events-sec" id="su-kien" data-glow="wine">
       <div class="container">
         <div class="ev-head reveal reveal-up">
           <span class="eyebrow">DẤU ẤN HÌNH ẢNH</span>
-          <h2>Hành Trình Truyền Hình, Sân Khấu &amp; Lớp Học</h2>
-          <p class="lead">Mỗi khung hình là một chặng đường đáng nhớ của BTV / MC Kiều Anh — từ trường quay TTV đến sân khấu Gala, lớp Chiến binh MC Nhí và phòng đàn Piano.</p>
+          <h2>Truyền Hình · Sân Khấu · Lớp Học</h2>
         </div>
       </div>
 
       <div class="events-list" id="eventsList"></div>
     </section>
 
-    <!-- SECTION 6: TESTIMONIALS -->
-    <section class="section testimonials" id="cam-nhan" data-glow="wine">
+    <!-- COMPARTMENT 8: TESTIMONIALS -->
+    <section class="section testimonials snap-sec" id="cam-nhan" data-glow="gold">
       <div class="container">
         <div class="sec-head center reveal reveal-up">
-          <span class="eyebrow">CẢM NHẬN &amp; ĐỒNG HÀNH</span>
-          <h2>Sự Tin Yêu Từ Đối Tác &amp; Phụ Huynh</h2>
-          <p class="lead">Niềm tin của ban tổ chức sự kiện, các cặp đôi và quý phụ huynh tại Hà Nội &amp; Thanh Hóa luôn là động lực để Kiều Anh lan tỏa giá trị mỗi ngày.</p>
+          <span class="eyebrow">CẢM NHẬN</span>
+          <h2>Đối Tác &amp; Phụ Huynh Chia Sẻ</h2>
         </div>
 
         <div class="quotes-grid" id="testimonialsGrid"></div>
@@ -303,21 +335,17 @@
     </section>
   </main>
 
-  <!-- SECTION 7: CONTACT & BOOKING FOOTER -->
-  <footer class="footer" id="lien-he">
+  <!-- COMPARTMENT 9: CONTACT & BOOKING FOOTER -->
+  <footer class="footer snap-sec" id="lien-he">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-info reveal reveal-left">
           <div class="title-block">
             <span class="eyebrow">LIÊN HỆ &amp; BOOKING</span>
-            <h2>Kết Nối Cùng MC Kiều Anh</h2>
+            <h2>Kết Nối Kiều Anh Sarah</h2>
           </div>
-          <p class="footer-desc">
-            Quý cơ quan, doanh nghiệp, cặp đôi cần đặt lịch <strong>Bilingual MC Sự kiện / Tiệc cưới</strong>, hoặc quý phụ huynh &amp; học viên muốn đăng ký <strong>Lớp Chiến binh MC Nhí, Luyện giọng – Thuyết trình &amp; PIANO CLASS</strong> — vui lòng liên hệ trực tiếp qua số hotline/Zalo hoặc gửi thông tin bên cạnh.
-          </p>
 
           <div class="contact-lines" id="contactLines"></div>
-
           <div class="social-row" id="socialLinks"></div>
         </div>
 
@@ -325,39 +353,38 @@
           <div class="ms feat form-ms">
             <span class="runner" aria-hidden="true"></span>
             <form id="bookingForm" novalidate>
-              <h3>Đặt Lịch Booking MC / Đăng Ký Học</h3>
-              <p class="form-hint">Hotline &amp; Zalo làm việc trực tiếp: <strong>0968 244 971</strong> (MC Kiều Anh).</p>
+              <h3>Booking MC / Đăng Ký Học</h3>
+              <p class="form-hint">Hotline &amp; Zalo: <strong>0968 244 971</strong></p>
 
               <div class="field-row">
                 <div class="field">
                   <label for="fName">Họ và tên *</label>
-                  <input id="fName" name="name" type="text" placeholder="VD: Nguyễn Thu Hà" required />
+                  <input id="fName" name="name" type="text" placeholder="Nguyễn Thu Hà" required />
                 </div>
                 <div class="field">
                   <label for="fPhone">Số điện thoại / Zalo *</label>
-                  <input id="fPhone" name="phone" type="tel" placeholder="VD: 0968 xxx xxx" required />
+                  <input id="fPhone" name="phone" type="tel" placeholder="0968 xxx xxx" required />
                 </div>
               </div>
 
               <div class="field">
-                <label for="fService">Nhu cầu quan tâm</label>
+                <label for="fService">Nhu cầu</label>
                 <select id="fService" name="service">
-                  <option value="Book MC Sự Kiện / Song Ngữ">Book Bilingual MC Sự Kiện / Gala / Doanh nghiệp</option>
-                  <option value="Book MC Tiệc Cưới Song Ngữ">Book Bilingual Wedding Host (Tiệc cưới Song ngữ)</option>
-                  <option value="Hợp tác Chương trình Truyền hình / Livestream">Hợp tác Chương trình Truyền hình / Livestream / Nghệ thuật</option>
-                  <option value="Đăng ký Lớp Chiến Binh MC Nhí">Đăng ký Lớp Chiến Binh MC Nhí &amp; Kỹ năng sống</option>
-                  <option value="Đăng ký Lớp Luyện Giọng &amp; Thuyết Trình">Đăng ký Đào tạo Giọng nói – Giao tiếp – Thuyết trình</option>
-                  <option value="Đăng ký Lớp PIANO CLASS">Đăng ký PIANO CLASS (Thiếu nhi &amp; Người lớn)</option>
+                  <option value="Book MC Sự Kiện / Song Ngữ">Book MC Sự Kiện / Song Ngữ</option>
+                  <option value="Book MC Tiệc Cưới Song Ngữ">Book MC Tiệc Cưới Song Ngữ</option>
+                  <option value="Hợp tác Truyền hình / Nghệ thuật">Hợp tác Truyền hình / Nghệ thuật</option>
+                  <option value="Đăng ký Lớp Chiến Binh MC Nhí">Đăng ký Lớp MC Nhí &amp; Luyện Giọng</option>
+                  <option value="Đăng ký Lớp PIANO CLASS">Đăng ký PIANO CLASS</option>
                 </select>
               </div>
 
               <div class="field">
-                <label for="fNote">Thông tin thêm (ngày sự kiện / địa điểm Hà Nội – Thanh Hóa / độ tuổi học viên)</label>
-                <textarea id="fNote" name="note" rows="3" placeholder="Chia sẻ ngắn gọn để MC Kiều Anh chuẩn bị tư vấn chu đáo nhất..."></textarea>
+                <label for="fNote">Ghi chú ngắn</label>
+                <textarea id="fNote" name="note" rows="2" placeholder="Ngày sự kiện / độ tuổi học viên..."></textarea>
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="btn btn-gold btn-full">Gửi yêu cầu ngay</button>
+                <button type="submit" class="btn btn-gold btn-full">Gửi yêu cầu</button>
               </div>
               <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
             </form>
@@ -366,26 +393,26 @@
       </div>
 
       <div class="footer-bottom">
-        <small id="footerCopy">&copy; 2026 BTV / MC Kiều Anh (Kiều Anh Sarah) · Truyền hình TTV &amp; VTV · Bilingual MC · Giảng viên MC &amp; Piano.</small>
+        <small id="footerCopy">&copy; 2026 Kiều Anh Sarah · kieuanh.online</small>
         <a href="#top" class="back-top">Về đầu trang &uarr;</a>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Quick Section Stepper (Arrow Up / Down Hop) -->
-  <div class="step-dock" aria-label="Chuyển nhanh từng vùng">
-    <button type="button" class="step-btn" id="stepPrev" aria-label="Vùng trước" title="Lên vùng trước (↑)">&uarr;</button>
-    <button type="button" class="step-btn" id="stepNext" aria-label="Vùng tiếp theo" title="Xuống vùng tiếp theo (↓)">&darr;</button>
+  <!-- Floating Quick Section Stepper -->
+  <div class="step-dock" aria-label="Chuyển nhanh từng khoang">
+    <button type="button" class="step-btn" id="stepPrev" aria-label="Khoang trước" title="Lên (↑)">&uarr;</button>
+    <button type="button" class="step-btn" id="stepNext" aria-label="Khoang tiếp theo" title="Xuống (↓)">&darr;</button>
     <span class="step-hint">↑↓ Chuyển mục</span>
   </div>
 
   <!-- Floating Quick Contact Dock -->
   <div class="quick-dock" aria-label="Liên hệ nhanh">
-    <a href="#lien-he" class="dock-btn dock-book" title="Booking / Đăng ký học">
+    <a href="#lien-he" class="dock-btn dock-book" title="Booking">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
       <span>Booking</span>
     </a>
-    <a id="dockZalo" href="https://zalo.me/0968244971" target="_blank" rel="noopener noreferrer" class="dock-btn" title="Nhắn Zalo 0968 244 971">
+    <a id="dockZalo" href="https://zalo.me/0968244971" target="_blank" rel="noopener noreferrer" class="dock-btn" title="Zalo 0968 244 971">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       <span>Zalo</span>
     </a>
@@ -409,30 +436,30 @@
     <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Ảnh tiếp theo">&#8250;</button>
   </div>
 
-  <!-- VIDEO SHOWREEL MODAL -->
-  <div class="lightbox video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Xem video Showreel">
+  <!-- VIDEO SHOWREEL MODAL (Fallback for channel links) -->
+  <div class="lightbox video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Xem kênh video">
     <button class="lb-close" id="vidClose" type="button" aria-label="Đóng video">&times;</button>
     <div class="vid-stage" id="vidStage">
       <div class="vid-iframe-wrap" id="vidIframeWrap" hidden></div>
       <div class="vid-preview" id="vidPreview">
-        <img id="vidThumb" src="./assets/kieuanh-edited/ttv-dulich.jpg" alt="Showreel MC Kiều Anh" />
+        <img id="vidThumb" src="./assets/kieuanh-edited/ttv-dulich.jpg" alt="Showreel Kiều Anh Sarah" />
         <div class="vid-preview-overlay">
           <div class="vid-wave" aria-hidden="true">
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
           </div>
-          <span class="vid-badge" id="vidBadge">VIDEO THỰC TẾ · MC KIỀU ANH</span>
+          <span class="vid-badge" id="vidBadge">VIDEO · KIỀU ANH SARAH</span>
           <h4 id="vidTitle">Showreel MC Kiều Anh</h4>
-          <p id="vidSub">Khoảnh khắc dẫn sóng truyền hình &amp; sự kiện</p>
+          <p id="vidSub">Khoảnh khắc lên sóng &amp; sân khấu</p>
           <div class="vid-cta-row">
-            <a href="https://www.facebook.com/mckieuanh" target="_blank" rel="noopener noreferrer" class="btn btn-gold" id="vidExternalLink">Xem video gốc trên Facebook &rarr;</a>
-            <a href="#lien-he" class="btn btn-outline" id="vidBookCta">Đặt lịch Booking</a>
+            <a href="https://www.facebook.com/mckieuanh" target="_blank" rel="noopener noreferrer" class="btn btn-gold" id="vidExternalLink">Mở kênh chính thức &rarr;</a>
+            <a href="#lien-he" class="btn btn-outline" id="vidBookCta">Booking</a>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="./data.js?v=7"></script>
-  <script src="./app.js?v=7"></script>
+  <script src="./data.js?v=8"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>

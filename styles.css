@@ -44,9 +44,25 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: 68px;
+  scroll-snap-type: y proximity;
   background: var(--bg);
   color: var(--text);
+}
+
+/* Each major showcase is a clean self-contained compartment ("mỗi cái một khoang") */
+.snap-sec,
+.event {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.section.snap-sec {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 84px 0 68px;
 }
 
 body {
@@ -137,16 +153,57 @@ body.scrolled .nav {
   border-bottom-color: var(--line);
 }
 
+/* Bespoke Luxury Brand Crest Logo */
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 10px rgba(var(--goldrgb), 0.42));
+  transition: transform 0.45s var(--ease);
+}
+
+.brand:hover .brand-mark {
+  transform: scale(1.07);
+}
+
+.brand-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-text strong {
   font-family: var(--font-serif);
-  font-size: 1.4rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--gold);
+  letter-spacing: 0.14em;
   background: linear-gradient(120deg, var(--gold-pale), var(--gold) 55%, var(--gold-deep));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.brand-text small {
+  font-family: var(--font-thin);
+  font-size: 0.58rem;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+  margin-top: 3px;
 }
 
 .links {
@@ -584,11 +641,11 @@ body.lb-open .roadmap {
 }
 
 .hero-title {
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(3.2rem, 7.6vw, 6.4rem);
-  line-height: 1.05;
+  font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+  line-height: 1.06;
   letter-spacing: -0.01em;
   position: relative;
   display: inline-flex;
@@ -663,18 +720,29 @@ body.lb-open .roadmap {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
-.hero-pills span {
-  padding: 5px 12px;
+.hero-pills .star-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
   border-radius: 999px;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: var(--gold-bright);
-  background: rgba(var(--goldrgb), 0.1);
-  border: 1px solid rgba(var(--goldrgb), 0.34);
-  backdrop-filter: blur(6px);
+  background: rgba(14, 13, 12, 0.72);
+  border: 1px solid rgba(var(--goldrgb), 0.42);
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s var(--ease), background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-pills .star-link:hover {
+  transform: translateY(-2px);
+  background: rgba(var(--goldrgb), 0.22);
+  border-color: var(--gold-pale);
+  color: var(--gold-pale);
+  box-shadow: 0 8px 22px rgba(var(--goldrgb), 0.25);
 }
 
 .hero-actions {
@@ -1259,43 +1327,100 @@ h2 {
   align-items: center;
 }
 
+/* Auto-Cycling Cinema Spotlight Frame inside TTV Compartment */
 .tv-mosaic {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
-.tv-tile {
+.tv-stage {
   position: relative;
-  display: block;
   width: 100%;
-  padding: 0;
-  text-align: left;
   aspect-ratio: 16 / 10;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(var(--goldrgb), 0.28);
-  cursor: pointer;
+  border: 1px solid rgba(var(--goldrgb), 0.42);
   background: #141312;
-  transition: transform 0.35s var(--spring), border-color 0.3s ease, box-shadow 0.35s ease;
+  cursor: pointer;
+  padding: 0;
+  display: block;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
 }
 
-.tv-tile img {
+.tv-stage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
-  transition: transform 0.6s var(--ease);
+  transition: opacity 0.55s var(--ease), transform 0.75s var(--ease);
 }
 
-.tv-tile:hover {
-  transform: translateY(-3px) scale(1.02);
+.tv-stage.switching img {
+  opacity: 0.35;
+  transform: scale(1.04);
+}
+
+.tv-stage:hover img {
+  transform: scale(1.04);
+}
+
+.tv-stage-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(180deg, transparent, rgba(14, 13, 12, 0.9));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tv-stage-bar span {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--gold-pale);
+}
+
+.tv-stage-bar small {
+  font-size: 0.64rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tv-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.tv-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 0;
+  border: 1.5px solid rgba(var(--goldrgb), 0.2);
+  background: #141312;
+  opacity: 0.55;
+  transition: opacity 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease);
+}
+
+.tv-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.tv-thumb.active,
+.tv-thumb:hover {
+  opacity: 1;
   border-color: var(--gold-pale);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-}
-
-.tv-tile:hover img {
-  transform: scale(1.06);
+  transform: translateY(-2px);
 }
 
 .tv-cap {
@@ -3060,35 +3185,76 @@ h2 {
 }
 
 @media (max-width: 900px) {
+  /* Mobile Hero: Portrait clearly visible on right/upper-right, compact text left-aligned so face is NEVER covered */
   .hero {
-    justify-content: center;
-    text-align: center;
-    padding: 120px 24px 96px;
+    justify-content: flex-start;
+    align-items: flex-end;
+    text-align: left;
+    padding: 86px 20px 76px;
   }
   .hero-photo {
     inset: 0;
     width: 100%;
-    opacity: 0.44;
-    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, #000 35%, rgba(0, 0, 0, 0.2) 100%);
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, #000 35%, rgba(0, 0, 0, 0.2) 100%);
+    opacity: 0.94;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, #000 32%, rgba(0, 0, 0, 0.55) 74%, rgba(0, 0, 0, 0.15) 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, #000 32%, rgba(0, 0, 0, 0.55) 74%, rgba(0, 0, 0, 0.15) 100%);
+  }
+  .hero-photo img {
+    object-position: 86% 14%;
+  }
+  .hero::after {
+    background:
+      linear-gradient(90deg, rgba(14, 13, 12, 0.9) 0%, rgba(14, 13, 12, 0.62) 48%, rgba(14, 13, 12, 0.1) 76%, transparent 100%),
+      linear-gradient(180deg, rgba(14, 13, 12, 0.35) 0%, transparent 25%, rgba(14, 13, 12, 0.65) 68%, var(--bg) 100%);
   }
   .hero-content {
-    max-width: 600px;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+  }
+  .role {
+    max-width: 66%;
+    margin-bottom: 10px;
+  }
+  .hl {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    line-height: 1.5;
+    padding-bottom: 7px;
   }
   .hl::after {
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    transform: none;
     animation: none;
   }
   .hero-title {
-    justify-content: center;
+    justify-content: flex-start;
+    max-width: 64%;
+    font-size: clamp(2.15rem, 9.2vw, 3rem);
+    margin-bottom: 10px;
   }
-  .hero-pills,
+  .tagline {
+    max-width: 68%;
+    font-size: 0.98rem;
+    margin-bottom: 16px;
+  }
+  .hero-pills {
+    justify-content: flex-start;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .hero-pills .star-link {
+    font-size: 0.66rem;
+    padding: 5px 10px;
+  }
   .hero-actions {
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .hero-actions .btn {
+    padding: 10px 18px;
+    font-size: 0.74rem;
   }
 }
 
@@ -3108,15 +3274,21 @@ h2 {
   .burger {
     display: flex;
   }
-  .section {
-    padding: 78px 0;
+  .section,
+  .section.snap-sec {
+    min-height: 100svh;
+    padding: 72px 0 56px;
+  }
+  .sec-head.center,
+  .ev-head {
+    margin-bottom: 28px;
   }
   .profile-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 20px;
   }
   .portrait {
-    max-width: 380px;
+    max-width: 240px;
     margin: 0 auto;
   }
   .ms.feat {

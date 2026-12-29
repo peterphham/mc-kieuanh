@@ -9,10 +9,10 @@
      1. Hydrate All Sections from SITE_CONFIG
      ------------------------------------------------------------------------ */
   function hydrateHeroAndProfile() {
-    $('#navBrand').textContent = cfg.navBrand || cfg.brandName;
     $('#heroRole').textContent = cfg.heroRole;
     $('#heroTagline').textContent = cfg.heroTagline;
-    $('#heroSub').textContent = cfg.heroSub;
+    const subEl = $('#heroSub');
+    if (subEl && cfg.heroSub) subEl.textContent = cfg.heroSub;
     $('#heroImg').src = cfg.heroImage;
     $('#profileImg').src = cfg.profileImage;
     $('#profileHeading').textContent = cfg.fullTitle;
@@ -55,17 +55,60 @@
 
   function hydrateMcHub() {
     const mosaic = $('#tvMosaic');
-    if (mosaic && cfg.tvHighlights) {
-      const labels = ['BẢN TIN DU LỊCH', 'TTV · TRỰC TIẾP', 'TTV · DẪN SÓNG', 'TTV · 70 NĂM'];
-      mosaic.innerHTML = cfg.tvHighlights
-        .map(
-          (ph, idx) => `
-        <button type="button" class="tv-tile" data-tv-index="${idx}" aria-label="${ph.caption}">
-          <img src="${ph.src}" alt="${ph.caption}" />
-          <span class="tv-cap">${labels[idx] || 'TTV'}</span>
-        </button>`
-        )
-        .join('');
+    if (mosaic && cfg.tvHighlights && cfg.tvHighlights.length) {
+      let cur = 0;
+      const first = cfg.tvHighlights[0];
+      mosaic.innerHTML = `
+        <button type="button" class="tv-stage" id="tvStageBtn" data-tv-index="0" aria-label="${first.caption}">
+          <img id="tvStageImg" src="${first.src}" alt="${first.caption}" />
+          <div class="tv-stage-bar">
+            <span id="tvStageTag">${first.tag || 'TTV'}</span>
+            <small id="tvStageCount">1 / ${cfg.tvHighlights.length} · Bấm phóng to</small>
+          </div>
+        </button>
+        <div class="tv-thumbs">
+          ${cfg.tvHighlights
+            .map(
+              (ph, idx) => `
+            <button type="button" class="tv-thumb ${idx === 0 ? 'active' : ''}" data-thumb-idx="${idx}" aria-label="${ph.caption}">
+              <img src="${ph.src}" alt="${ph.caption}" />
+            </button>`
+            )
+            .join('')}
+        </div>`;
+
+      const stageBtn = $('#tvStageBtn', mosaic);
+      const stageImg = $('#tvStageImg', mosaic);
+      const stageTag = $('#tvStageTag', mosaic);
+      const stageCount = $('#tvStageCount', mosaic);
+      const thumbs = $$('.tv-thumb', mosaic);
+
+      function showSlide(nextIdx) {
+        cur = (nextIdx + cfg.tvHighlights.length) % cfg.tvHighlights.length;
+        const item = cfg.tvHighlights[cur];
+        stageBtn.classList.add('switching');
+        setTimeout(() => {
+          stageImg.src = item.src;
+          stageImg.alt = item.caption;
+          stageBtn.dataset.tvIndex = String(cur);
+          stageBtn.setAttribute('aria-label', item.caption);
+          stageTag.textContent = item.tag || 'TTV';
+          stageCount.textContent = `${cur + 1} / ${cfg.tvHighlights.length} · Bấm phóng to`;
+          thumbs.forEach((t, i) => t.classList.toggle('active', i === cur));
+          stageBtn.classList.remove('switching');
+        }, 180);
+      }
+
+      thumbs.forEach((t) => {
+        t.addEventListener('click', () => showSlide(Number(t.dataset.thumbIdx)));
+      });
+
+      let timer = setInterval(() => showSlide(cur + 1), 3600);
+      mosaic.addEventListener('mouseenter', () => clearInterval(timer));
+      mosaic.addEventListener('mouseleave', () => {
+        clearInterval(timer);
+        timer = setInterval(() => showSlide(cur + 1), 3600);
+      });
     }
 
     const pillars = $('#mcPillars');
@@ -307,7 +350,7 @@
     const rmSubLinks = $$('.rm-sub a');
     const rmFill = $('#rmFill');
     const topNavLinks = $$('.nav .links a[href^="#"]');
-    const sectionIds = ['profile', 'linh-vuc-mc', 'dao-tao', 'showreel', 'su-kien', 'cam-nhan', 'lien-he'];
+    const sectionIds = ['profile', 'linh-vuc-mc', 'mc-su-kien', 'dao-tao', 'showreel', 'su-kien', 'cam-nhan', 'lien-he'];
     const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
     const eventEls = cfg.events.map((ev) => document.getElementById(ev.id)).filter(Boolean);
 
@@ -451,6 +494,7 @@
       'top',
       'profile',
       'linh-vuc-mc',
+      'mc-su-kien',
       'dao-tao',
       'showreel',
       ...cfg.events.map((ev) => ev.id),
@@ -640,12 +684,13 @@
       renderLightbox();
     }
 
-    $$('.tv-tile[data-tv-index]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
+    const tvStageBtn = $('#tvStageBtn');
+    if (tvStageBtn) {
+      tvStageBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        openLightboxList(cfg.tvHighlights || [], Number(btn.dataset.tvIndex));
+        openLightboxList(cfg.tvHighlights || [], Number(tvStageBtn.dataset.tvIndex || 0));
       });
-    });
+    }
 
     document.addEventListener('click', (e) => {
       const tile = e.target.closest('.tile[data-ev-index]');
