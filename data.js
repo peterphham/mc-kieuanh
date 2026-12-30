@@ -31,8 +31,8 @@ window.SITE_CONFIG = {
 
   tvHighlights: [
     { src: './assets/kieuanh-edited/ttv-dulich.jpg', tag: 'TTV · BẢN TIN DU LỊCH', caption: 'MC Kiều Anh dẫn Bản Tin Du Lịch — Đài PT-TH Thanh Hóa (TTV)' },
+    { src: './assets/kieuanh-edited/sarah-aodai-gold.jpg', tag: 'SARAH KIỀU ANH', caption: 'Kiều Anh Sarah duyên dáng trong tà áo dài vàng ánh kim' },
     { src: './assets/kieuanh-edited/ttv-70nam.jpg', tag: 'TTV · 70 NĂM', caption: 'Lễ kỷ niệm 70 năm Phát thanh – Truyền hình Thanh Hóa' },
-    { src: './assets/kieuanh-edited/stage-white-mic.jpg', tag: 'SÂN KHẤU TRUYỀN HÌNH', caption: 'Kiều Anh Sarah dẫn dắt chương trình sân khấu & truyền hình' },
     { src: './assets/kieuanh-edited/studio-blazer-full.jpg', tag: 'BTV / MC KIỀU ANH', caption: 'Gương mặt dẫn chương trình chuyên nghiệp — Kiều Anh Sarah' }
   ],
 
@@ -52,8 +52,8 @@ window.SITE_CONFIG = {
     {
       tag: 'Bilingual Wedding Host',
       title: 'MC Tiệc Cưới Song Ngữ',
-      image: './assets/kieuanh-edited/wedding-host.jpg',
-      pos: '50% 24%',
+      image: './assets/kieuanh-edited/sarah-aodai-gold.jpg',
+      pos: '50% 18%',
       desc: 'Kể chuyện tình yêu tinh tế bằng tiếng Việt & tiếng Anh.',
       bullets: [
         'Pan Pacific Hanoi, Phố Cổ Hà Nội, Thanh Hóa & toàn quốc',
@@ -167,7 +167,7 @@ window.SITE_CONFIG = {
         {
           title: 'TIỆC CƯỚI PHỐ CỔ HÀ NỘI',
           tag: 'Bilingual MC',
-          thumb: './assets/kieuanh-edited/profile-kieuanh.jpg',
+          thumb: './assets/kieuanh-edited/sarah-aodai-gold.jpg',
           pos: '50% 18%',
           videoUrl: 'https://www.facebook.com/reel/1125978457139947/'
         },
@@ -250,10 +250,10 @@ window.SITE_CONFIG = {
       layout: 'collage',
       bg: './assets/kieuanh-edited/stage-white-mic.jpg',
       photos: [
-        { src: './assets/kieuanh-edited/stage-white-mic.jpg', caption: 'Sân khấu sự kiện nghệ thuật', x: '2%', y: '8%', w: '36%', ar: '4/3', r: '-2.4deg' },
+        { src: './assets/kieuanh-edited/sarah-aodai-gold.jpg', caption: 'Kiều Anh Sarah — Áo dài vàng sang trọng trong sự kiện & lễ cưới', x: '2%', y: '8%', w: '36%', ar: '4/3', r: '-2.4deg' },
         { src: './assets/kieuanh-edited/wedding-host.jpg', caption: 'Bilingual Wedding Host — Lễ Vu Quy', x: '34%', y: '2%', w: '30%', ar: '3/4', r: '1.8deg' },
         { src: './assets/kieuanh-edited/gala-whitepalace.jpg', caption: 'Gala White Palace Võ Nguyên Giáp', x: '63%', y: '10%', w: '34%', ar: '4/3', r: '-1.8deg' },
-        { src: './assets/kieuanh-edited/corporate-ncb.jpg', caption: 'NCB — Kỷ niệm 80 năm Quốc khánh', x: '24%', y: '44%', w: '28%', ar: '4/3', r: '2.8deg' }
+        { src: './assets/kieuanh-edited/stage-white-mic.jpg', caption: 'Sân khấu sự kiện nghệ thuật', x: '24%', y: '44%', w: '28%', ar: '4/3', r: '2.8deg' }
       ]
     },
     {
